@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  sales-tracker:
+    build: .
+    container_name: sales_tracker_app
+    ports:
+      - "8501:8501"
+    volumes:
+      - sales_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sales_data:
+    driver: local
